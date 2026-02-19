@@ -36,15 +36,12 @@ export default function OrdersHistoryPage() {
     if (storedOrders) {
       try {
         const parsedOrders = JSON.parse(storedOrders)
-        setOrders(parsedOrders)\
-      }  
-      try {
-        const parsedOrders = JSON.parse(storedOrders)
         setOrders(parsedOrders)
       } catch (error) {
         console.error("Error parsing stored orders:", error)
         setOrders([])
-      }else 
+      }
+    } else {
       // If no orders in localStorage, use default mock data
       setOrders([
         {
@@ -87,6 +84,7 @@ export default function OrdersHistoryPage() {
           paymentMethod: "Cash",
         },
       ])
+    }
   }, [])
 
   // Filter orders based on search query
